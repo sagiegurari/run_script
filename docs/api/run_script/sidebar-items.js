@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["run","run_or_exit","spawn"],"macro":["run_script","run_script_or_exit","spawn_script"],"mod":["types"],"type":["IoOptions","ScriptError","ScriptOptions"]};
+window.SIDEBAR_ITEMS = {"fn":["run","run_or_exit","spawn"],"macro":[["run_script",1],["run_script_or_exit",1],["spawn_script",1]],"mod":["types"],"type":["IoOptions","ScriptError","ScriptOptions"]};

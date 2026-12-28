@@ -1,9 +1,9 @@
 (function() {
-    var implementors = Object.fromEntries([["run_script",[["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.90.0/core/marker/trait.StructuralPartialEq.html\" title=\"trait core::marker::StructuralPartialEq\">StructuralPartialEq</a> for <a class=\"enum\" href=\"run_script/types/enum.IoOptions.html\" title=\"enum run_script::types::IoOptions\">IoOptions</a>"],["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.90.0/core/marker/trait.StructuralPartialEq.html\" title=\"trait core::marker::StructuralPartialEq\">StructuralPartialEq</a> for <a class=\"struct\" href=\"run_script/types/struct.ScriptOptions.html\" title=\"struct run_script::types::ScriptOptions\">ScriptOptions</a>"]]]]);
+    const implementors = Object.fromEntries([["run_script",[["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.101.0/core/marker/trait.StructuralPartialEq.html\" title=\"trait core::marker::StructuralPartialEq\">StructuralPartialEq</a> for <a class=\"enum\" href=\"run_script/types/enum.IoOptions.html\" title=\"enum run_script::types::IoOptions\">IoOptions</a>",0],["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.101.0/core/marker/trait.StructuralPartialEq.html\" title=\"trait core::marker::StructuralPartialEq\">StructuralPartialEq</a> for <a class=\"struct\" href=\"run_script/types/struct.ScriptOptions.html\" title=\"struct run_script::types::ScriptOptions\">ScriptOptions</a>",0]]]]);
     if (window.register_implementors) {
         window.register_implementors(implementors);
     } else {
         window.pending_implementors = implementors;
     }
 })()
-//{"start":57,"fragment_lengths":[660]}
+//{"start":59,"fragment_lengths":[666]}
