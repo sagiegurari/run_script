@@ -528,8 +528,6 @@ fn run_or_exit_append_env() {
 
     std::env::set_var("PARENT_VAR", "PARENT_VALUE");
 
-    
-
     let script: String = if cfg!(windows) {
         r#"
             ECHO %MY_TEST_VARIABLE%
@@ -551,5 +549,7 @@ fn run_or_exit_append_env() {
     assert!(error.is_empty());
 
     // Check if current environment is polluted
-    if std::env::var("MY_TEST_VARIABLE").is_ok() { panic!("The parent environment is polluted") }
+    if std::env::var("MY_TEST_VARIABLE").is_ok() {
+        panic!("The parent environment is polluted")
+    }
 }

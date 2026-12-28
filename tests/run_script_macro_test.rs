@@ -65,12 +65,9 @@ fn run_macro_with_args_with_options() {
         "#
     };
 
-    let (code, output, error) = run_script::run_script!(
-        &script,
-        ["ARG1".to_string(), "ARG2".to_string()],
-        options
-    )
-    .unwrap();
+    let (code, output, error) =
+        run_script::run_script!(&script, ["ARG1".to_string(), "ARG2".to_string()], options)
+            .unwrap();
 
     assert_eq!(code, 0);
     assert!(!output.is_empty());

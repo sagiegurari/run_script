@@ -26,7 +26,6 @@ Simply include the library and invoke the run/spawn function with the script tex
 
 <!--{ "examples/function_examples.rs" | lines: 2 | code: rust }-->
 ```rust
-use run_script::ScriptOptions;
 
 fn main() {
     let options = ScriptOptions::new();
@@ -61,7 +60,7 @@ fn main() {
 
     let spawn_output = child.wait_with_output().unwrap();
 
-    println!("Success: {}", &spawn_output.status.success());
+    println!("Success: {}", spawn_output.status.success());
 }
 ```
 <!--{ end }-->
@@ -70,7 +69,6 @@ The library also provides the **run_script!**,  **spawn_script!** and **run_scri
 
 <!--{ "examples/macro_examples.rs" | lines: 2 | code: rust }-->
 ```rust
-use run_script::ScriptOptions;
 
 fn main() {
     // simple call to run script with only the script text
@@ -108,7 +106,7 @@ fn main() {
          echo "Test"
          exit 0
          "#,
-        &vec!["ARG1".to_string(), "ARG2".to_string()],
+        ["ARG1".to_string(), "ARG2".to_string()],
         &options
     )
     .unwrap();
@@ -118,7 +116,7 @@ fn main() {
     println!("Error: {}", error);
 
     // spawn_script! works the same as run_script! but returns the child process handle
-    let child = run_script::spawn_script!(
+    let mut child = run_script::spawn_script!(
         r#"
          echo "Test"
          exit 0
@@ -127,6 +125,7 @@ fn main() {
     .unwrap();
 
     println!("PID: {}", child.id());
+    child.wait().unwrap();
 }
 ```
 <!--{ end }-->
@@ -137,7 +136,7 @@ In order to use this library, just add it as a dependency:
 
 ```ini
 [dependencies]
-run_script = "^0.11.3"
+run_script = "^0.11.4"
 ```
 
 ## API Documentation
