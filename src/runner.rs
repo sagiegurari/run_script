@@ -94,8 +94,7 @@ fn modify_script(script: &String, options: &ScriptOptions) -> ScriptResult<Strin
                 Some(cwd) => {
                     let cwd_string = fix_path(cwd);
 
-                    // create cd command
-                    // let mut cd_command = "cd \"".to_string();
+                    // create cd command (on windows /d also switches drive)
                     let mut cd_command = if cfg!(windows) {
                         "cd /d \"".to_string()
                     } else {
@@ -104,11 +103,11 @@ fn modify_script(script: &String, options: &ScriptOptions) -> ScriptResult<Strin
                     cd_command.push_str(&cwd_string);
                     cd_command.push('"');
                     if let Some(ref working_directory) = options.working_directory {
-                        if cfg!(windows) {
-                            cd_command.push_str(" && cd /d \"");
+                        cd_command.push_str(if cfg!(windows) {
+                            " && cd /d \""
                         } else {
-                            cd_command.push_str(" && cd \"");
-                        }
+                            " && cd \""
+                        });
                         let working_directory_string: String =
                             FromPath::from_path(&working_directory);
                         cd_command.push_str(&working_directory_string);
@@ -133,6 +132,9 @@ fn modify_script(script: &String, options: &ScriptOptions) -> ScriptResult<Strin
                         if !options.print_commands {
                             script_lines.insert(insert_index, "@echo off".to_string());
                             insert_index = insert_index + 1;
+                            // UTF-8 code page so non-ASCII script text works
+                            script_lines.insert(insert_index, "chcp 65001 > nul".to_string());
+                            insert_index = insert_index + 1;
                         }
                     } else {
                         if options.exit_on_error {
@@ -151,8 +153,11 @@ fn modify_script(script: &String, options: &ScriptOptions) -> ScriptResult<Strin
                     script_lines.push("\n".to_string());
 
                     let updated_script = script_lines.join("\n");
+
+                    // batch files require CRLF line endings
                     #[cfg(windows)]
                     let updated_script = replace_to_crlf(updated_script);
+
                     Ok(updated_script)
                 }
                 None => Err(ScriptError::Description(
@@ -165,28 +170,23 @@ fn modify_script(script: &String, options: &ScriptOptions) -> ScriptResult<Strin
 }
 
 #[cfg(windows)]
-fn replace_to_crlf(str: String) -> String {
-    let mut result = String::with_capacity(str.len());
-    let mut chars = str.chars().peekable();
+fn replace_to_crlf(text: String) -> String {
+    let mut result = String::with_capacity(text.len());
+    let mut chars = text.chars().peekable();
 
     while let Some(ch) = chars.next() {
         match ch {
             '\r' => {
+                result.push_str("\r\n");
                 if chars.peek() == Some(&'\n') {
-                    result.push_str("\r\n");
                     chars.next();
-                } else {
-                    result.push_str("\r");
                 }
             }
-            '\n' => {
-                result.push_str("\r\n");
-            }
-            _ => {
-                result.push(ch);
-            }
+            '\n' => result.push_str("\r\n"),
+            _ => result.push(ch),
         }
     }
+
     result
 }
 
