@@ -86,6 +86,12 @@ pub enum IoOptions {
     Inherit,
 }
 
+impl Default for ScriptOptions {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl ScriptOptions {
     /// Returns new instance
     pub fn new() -> ScriptOptions {

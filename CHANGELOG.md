@@ -1,5 +1,9 @@
 ## CHANGELOG
 
+### v0.11.4 (2026-12-28)
+
+* Bug Fix: Use CRLF line endings, cd /d and UTF-8 code page (chcp 65001) for Windows batch scripts #28 (thanks @kkua)
+
 ### v0.11.3 (2026-12-28)
 
 * Maintenance - Upgrade dependencies
