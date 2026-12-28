@@ -1,5 +1,9 @@
 ## CHANGELOG
 
+### v0.11.3 (2026-12-28)
+
+* Maintenance - Upgrade dependencies
+
 ### v0.11.2 (2025-10-14)
 
 * Enhancement: add encoding conversion #27 (thanks @TerakomariGandesblood)

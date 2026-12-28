@@ -23,10 +23,10 @@ include = [
 ]
 
 [dependencies]
-fsio = { version = "^0.4", features = ["temp-path"] }
-encoding_rs = { version = "0.8.35", default-features = false, features = [
+fsio = { version = "^0.4.2", features = ["temp-path"] }
+encoding_rs = { version = "0.8.44", default-features = false, features = [
   "alloc",
 ], optional = true }
 
 [dev-dependencies]
-doc-comment = "^0.3"
+doc-comment = "^0.3.4"
