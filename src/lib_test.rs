@@ -17,7 +17,7 @@ fn run_test() {
     .unwrap();
 
     assert_eq!(code, 0);
-    assert!(output.len() > 0);
+    assert!(!output.is_empty());
     assert_eq!(error.len(), 0);
 }
 

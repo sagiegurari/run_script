@@ -197,10 +197,10 @@ pub type IoOptions = types::IoOptions;
 /// ````
 pub fn run(
     script: &str,
-    args: &Vec<String>,
+    args: &[String],
     options: &ScriptOptions,
 ) -> ScriptResult<(i32, String, String)> {
-    runner::run(script, &args, &options)
+    runner::run(script, args, options)
 }
 
 /// Invokes the provided script content and returns a process handle.
@@ -231,8 +231,8 @@ pub fn run(
 ///     ).unwrap();
 /// }
 /// ````
-pub fn spawn(script: &str, args: &Vec<String>, options: &ScriptOptions) -> ScriptResult<Child> {
-    runner::spawn(script, &args, &options)
+pub fn spawn(script: &str, args: &[String], options: &ScriptOptions) -> ScriptResult<Child> {
+    runner::spawn(script, args, options)
 }
 
 /// Invokes the provided script content and returns the invocation output.
@@ -266,6 +266,6 @@ pub fn spawn(script: &str, args: &Vec<String>, options: &ScriptOptions) -> Scrip
 ///     println!("Error: {}", error);
 /// }
 /// ````
-pub fn run_or_exit(script: &str, args: &Vec<String>, options: &ScriptOptions) -> (String, String) {
-    runner::run_or_exit(script, &args, &options)
+pub fn run_or_exit(script: &str, args: &[String], options: &ScriptOptions) -> (String, String) {
+    runner::run_or_exit(script, args, options)
 }

@@ -1,4 +1,3 @@
-use run_script;
 use run_script::ScriptOptions;
 
 fn main() {
@@ -37,7 +36,7 @@ fn main() {
          echo "Test"
          exit 0
          "#,
-        &vec!["ARG1".to_string(), "ARG2".to_string()],
+        ["ARG1".to_string(), "ARG2".to_string()],
         &options
     )
     .unwrap();
@@ -47,7 +46,7 @@ fn main() {
     println!("Error: {}", error);
 
     // spawn_script! works the same as run_script! but returns the child process handle
-    let child = run_script::spawn_script!(
+    let mut child = run_script::spawn_script!(
         r#"
          echo "Test"
          exit 0
@@ -56,4 +55,5 @@ fn main() {
     .unwrap();
 
     println!("PID: {}", child.id());
+    child.wait().unwrap();
 }

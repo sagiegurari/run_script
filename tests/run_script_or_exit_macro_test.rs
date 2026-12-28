@@ -1,4 +1,3 @@
-use run_script;
 use run_script::ScriptOptions;
 
 #[test]
@@ -10,7 +9,7 @@ fn run_script_or_exit_macro_no_args_no_options_valid() {
         "#
     );
 
-    assert!(output.len() > 0);
+    assert!(!output.is_empty());
     assert_eq!(error.len(), 0);
 }
 
@@ -26,7 +25,7 @@ fn run_script_or_exit_macro_no_args_with_options() {
         options
     );
 
-    assert!(output.len() > 0);
+    assert!(!output.is_empty());
     assert_eq!(error.len(), 0);
 }
 
@@ -50,11 +49,11 @@ fn run_script_or_exit_macro_with_args_with_options() {
 
     let (output, error) = run_script::run_script_or_exit!(
         &script,
-        &vec!["ARG1".to_string(), "ARG2".to_string()],
+        ["ARG1".to_string(), "ARG2".to_string()],
         options
     );
 
-    assert!(output.len() > 0);
+    assert!(!output.is_empty());
     assert_eq!(error.len(), 0);
 
     assert!(output.find("arg1: ARG1").is_some());

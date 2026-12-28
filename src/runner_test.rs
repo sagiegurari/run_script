@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 
 #[test]
 fn create_script_file_and_delete() {
-    let file = create_script_file(&"test".to_string()).unwrap();
+    let file = create_script_file("test").unwrap();
     assert!(Path::new(&file).exists());
     fsio::file::delete_ignore_error(&file);
     assert!(!Path::new(&file).exists());
@@ -29,7 +29,7 @@ fn modify_script_no_shebang_default_options() {
         expected_script.push_str("\"\necho test\n\n");
     }
 
-    let script = modify_script(&"echo test".to_string(), &options).unwrap();
+    let script = modify_script("echo test", &options).unwrap();
 
     assert_eq!(script, expected_script);
 }
@@ -51,7 +51,7 @@ fn modify_script_with_shebang_default_options() {
         expected_script.push_str("\"\necho test\n\n");
     }
 
-    let script = modify_script(&"#!/bin/bash\necho test".to_string(), &options).unwrap();
+    let script = modify_script("#!/bin/bash\necho test", &options).unwrap();
 
     assert_eq!(script, expected_script);
 }
@@ -78,7 +78,7 @@ fn modify_script_exit_on_error() {
         expected_script.push_str("\"\necho test\n\n");
     }
 
-    let script = modify_script(&"echo test".to_string(), &options).unwrap();
+    let script = modify_script("echo test", &options).unwrap();
 
     assert_eq!(script, expected_script);
 }
@@ -103,7 +103,7 @@ fn modify_script_working_directory() {
         expected_script.push_str("\" && cd \"/usr/me/home\"\necho test\n\n");
     }
 
-    let script = modify_script(&"echo test".to_string(), &options).unwrap();
+    let script = modify_script("echo test", &options).unwrap();
 
     assert_eq!(script, expected_script);
 }
@@ -128,7 +128,7 @@ fn modify_script_print_commands() {
         expected_script.push_str("\"\necho test\n\n");
     }
 
-    let script = modify_script(&"echo test".to_string(), &options).unwrap();
+    let script = modify_script("echo test", &options).unwrap();
 
     assert_eq!(script, expected_script);
 }
@@ -155,7 +155,7 @@ fn modify_script_exit_on_error_and_print_commands() {
         expected_script.push_str("\"\necho test\n\n");
     }
 
-    let script = modify_script(&"echo test".to_string(), &options).unwrap();
+    let script = modify_script("echo test", &options).unwrap();
 
     assert_eq!(script, expected_script);
 }
@@ -528,21 +528,21 @@ fn run_or_exit_append_env() {
 
     std::env::set_var("PARENT_VAR", "PARENT_VALUE");
 
-    let script: String;
+    
 
-    if cfg!(windows) {
-        script = r#"
+    let script: String = if cfg!(windows) {
+        r#"
             ECHO %MY_TEST_VARIABLE%
             ECHO %PARENT_VAR%
         "#
-        .to_string();
+        .to_string()
     } else {
-        script = r#"
+        r#"
             echo $MY_TEST_VARIABLE
             echo $PARENT_VAR
         "#
         .to_string()
-    }
+    };
 
     let (output, error) = run_or_exit(&script, &args, &options);
 
@@ -551,8 +551,5 @@ fn run_or_exit_append_env() {
     assert!(error.is_empty());
 
     // Check if current environment is polluted
-    match std::env::var("MY_TEST_VARIABLE") {
-        Ok(_) => assert!(false, "The parent environment is polluted"),
-        Err(_) => (),
-    }
+    if std::env::var("MY_TEST_VARIABLE").is_ok() { panic!("The parent environment is polluted") }
 }

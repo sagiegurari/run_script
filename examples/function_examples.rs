@@ -1,4 +1,3 @@
-use run_script;
 use run_script::ScriptOptions;
 
 fn main() {
@@ -34,5 +33,5 @@ fn main() {
 
     let spawn_output = child.wait_with_output().unwrap();
 
-    println!("Success: {}", &spawn_output.status.success());
+    println!("Success: {}", spawn_output.status.success());
 }
