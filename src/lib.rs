@@ -21,7 +21,6 @@
 //! ## Basic Example
 //!
 //! ```rust
-//! use run_script;
 //! use run_script::ScriptOptions;
 //!
 //! fn main() {
@@ -59,7 +58,7 @@
 //!
 //!     println!("Success: {}", &spawn_output.status.success());
 //! }
-//! ````
+//! ```
 //!
 //! ## Macro Examples
 //!
