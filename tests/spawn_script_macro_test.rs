@@ -67,9 +67,12 @@ fn spawn_macro_with_args_with_options() {
         "#
     };
 
-    let child =
-        run_script::spawn_script!(&script, ["ARG1".to_string(), "ARG2".to_string()], options)
-            .unwrap();
+    let child = run_script::spawn_script!(
+        &script,
+        ["ARG1".to_string(), "ARG2".to_string()],
+        options
+    )
+    .unwrap();
 
     let output = child.wait_with_output().unwrap();
 

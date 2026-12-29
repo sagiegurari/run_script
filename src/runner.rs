@@ -208,9 +208,7 @@ fn spawn_script(
 
                 let mut runner_args = Vec::<String>::new();
 
-                if let Some(ref value) = options.runner_args {
-                    runner_args.extend(value.iter().cloned())
-                };
+                if let Some(ref value) = options.runner_args { runner_args.extend(value.iter().cloned()) };
 
                 let mut all_args = if command.eq("cmd.exe") || command.eq("cmd") {
                     let win_file = fix_path(&file);
@@ -249,7 +247,11 @@ fn spawn_script(
 /// * `script` - The script content
 /// * `args` - The script command line arguments
 /// * `options` - Options provided to the script runner
-pub(crate) fn spawn(script: &str, args: &[String], options: &ScriptOptions) -> ScriptResult<Child> {
+pub(crate) fn spawn(
+    script: &str,
+    args: &[String],
+    options: &ScriptOptions,
+) -> ScriptResult<Child> {
     let result = spawn_script(script, args, options);
 
     match result {

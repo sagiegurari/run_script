@@ -155,13 +155,13 @@ use crate::types::ScriptResult;
 use std::process::Child;
 
 /// Error struct
-pub type ScriptError = types::ScriptError;
+pub use types::ScriptError;
 
 /// Options available for invoking the script
-pub type ScriptOptions = types::ScriptOptions;
+pub use types::ScriptOptions;
 
 /// Io Options available for invoking the script
-pub type IoOptions = types::IoOptions;
+pub use types::IoOptions;
 
 /// Invokes the provided script content and returns the invocation output.
 ///

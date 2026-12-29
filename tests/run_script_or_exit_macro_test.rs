@@ -47,8 +47,11 @@ fn run_script_or_exit_macro_with_args_with_options() {
         "#
     };
 
-    let (output, error) =
-        run_script::run_script_or_exit!(&script, ["ARG1".to_string(), "ARG2".to_string()], options);
+    let (output, error) = run_script::run_script_or_exit!(
+        &script,
+        ["ARG1".to_string(), "ARG2".to_string()],
+        options
+    );
 
     assert!(!output.is_empty());
     assert_eq!(error.len(), 0);
