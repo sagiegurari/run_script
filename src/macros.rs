@@ -42,7 +42,7 @@
 ///         echo "Test"
 ///         exit 0
 ///         "#,
-///         &vec!["ARG1".to_string(), "ARG2".to_string()],
+///         ["ARG1".to_string(), "ARG2".to_string()],
 ///         &options
 ///     ).unwrap();
 /// }
@@ -59,7 +59,8 @@ macro_rules! run_script {
         $crate::run(&$script, &args, &$options)
     }};
     ($script:expr, $args:expr, $options:expr) => {{
-        $crate::run(&$script, &$args, &$options)
+        let args: Vec<String> = ($args).to_vec();
+        $crate::run(&$script, &args, &$options)
     }};
 }
 
@@ -103,7 +104,7 @@ macro_rules! run_script {
 ///         echo "Test"
 ///         exit 0
 ///         "#,
-///         &vec!["ARG1".to_string(), "ARG2".to_string()],
+///         ["ARG1".to_string(), "ARG2".to_string()],
 ///         &options
 ///     ).unwrap();
 /// }
@@ -120,7 +121,8 @@ macro_rules! spawn_script {
         $crate::spawn(&$script, &args, &$options)
     }};
     ($script:expr, $args:expr, $options:expr) => {{
-        $crate::spawn(&$script, &$args, &$options)
+        let args: Vec<String> = ($args).to_vec();
+        $crate::spawn(&$script, &args, &$options)
     }};
 }
 
@@ -163,7 +165,7 @@ macro_rules! spawn_script {
 ///         echo "Test"
 ///         exit 0
 ///         "#,
-///         &vec!["ARG1".to_string(), "ARG2".to_string()],
+///         ["ARG1".to_string(), "ARG2".to_string()],
 ///         &options
 ///     );
 /// }
@@ -180,6 +182,7 @@ macro_rules! run_script_or_exit {
         $crate::run_or_exit(&$script, &args, &$options)
     }};
     ($script:expr, $args:expr, $options:expr) => {{
-        $crate::run_or_exit(&$script, &$args, &$options)
+        let args: Vec<String> = ($args).to_vec();
+        $crate::run_or_exit(&$script, &args, &$options)
     }};
 }

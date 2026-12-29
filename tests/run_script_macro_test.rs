@@ -1,3 +1,4 @@
+use run_script;
 use run_script::ScriptOptions;
 
 #[test]
@@ -11,7 +12,7 @@ fn run_macro_no_args_no_options_valid() {
     .unwrap();
 
     assert_eq!(code, 0);
-    assert!(!output.is_empty());
+    assert!(output.len() > 0);
     assert_eq!(error.len(), 0);
 }
 
@@ -43,7 +44,7 @@ fn run_macro_no_args_with_options() {
     .unwrap();
 
     assert_eq!(code, 0);
-    assert!(!output.is_empty());
+    assert!(output.len() > 0);
     assert_eq!(error.len(), 0);
 }
 
@@ -73,7 +74,7 @@ fn run_macro_with_args_with_options() {
     .unwrap();
 
     assert_eq!(code, 0);
-    assert!(!output.is_empty());
+    assert!(output.len() > 0);
     assert_eq!(error.len(), 0);
 
     assert!(output.find("arg1: ARG1").is_some());

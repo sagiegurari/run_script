@@ -1,3 +1,4 @@
+use run_script;
 use run_script::ScriptOptions;
 
 fn main() {
@@ -46,7 +47,7 @@ fn main() {
     println!("Error: {}", error);
 
     // spawn_script! works the same as run_script! but returns the child process handle
-    let mut child = run_script::spawn_script!(
+    let child = run_script::spawn_script!(
         r#"
          echo "Test"
          exit 0
@@ -55,5 +56,4 @@ fn main() {
     .unwrap();
 
     println!("PID: {}", child.id());
-    child.wait().unwrap();
 }

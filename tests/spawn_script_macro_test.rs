@@ -1,3 +1,4 @@
+use run_script;
 use run_script::ScriptOptions;
 
 #[test]
@@ -46,7 +47,7 @@ fn spawn_macro_no_args_with_options() {
     let output = child.wait_with_output().unwrap();
 
     assert!(output.status.success());
-    assert!(!output.stdout.is_empty());
+    assert!(output.stdout.len() > 0);
 }
 
 #[test]
@@ -77,6 +78,6 @@ fn spawn_macro_with_args_with_options() {
     let output = child.wait_with_output().unwrap();
 
     assert!(output.status.success());
-    assert!(!output.stdout.is_empty());
+    assert!(output.stdout.len() > 0);
     assert_eq!(output.stderr.len(), 0);
 }
