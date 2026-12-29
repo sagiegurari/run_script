@@ -20,7 +20,8 @@
 //!
 //! ## Basic Example
 //!
-//! ````use run_script;
+//! ```rust
+//! use run_script;
 //! use run_script::ScriptOptions;
 //!
 //! fn main() {
