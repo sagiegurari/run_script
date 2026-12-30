@@ -1,8 +1,6 @@
 # run_script
 
-[![crates.io](https://img.shields.io/crates/v/run_script.svg)](https://crates.io/crates/run_script) [![CI](https://github.com/sagiegurari/run_script/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/sagiegurari/run_script/actions/workflows/ci.yml) [![codecov](https://codecov.io/gh/sagiegurari/run_script/branch/master/graph/badge.svg)](https://codecov.io/gh/sagiegurari/run_script)<br>
-[![license](https://img.shields.io/crates/l/run_script.svg)](https://github.com/sagiegurari/run_script/blob/master/LICENSE) [![Documentation](https://docs.rs/run_script/badge.svg)](https://docs.rs/run_script) [![downloads](https://img.shields.io/crates/d/run_script.svg)](https://crates.io/crates/run_script)<br>
-[![Built with cargo-make](https://sagiegurari.github.io/cargo-make/assets/badges/cargo-make.svg)](https://sagiegurari.github.io/cargo-make)
+[![crates.io](https://img.shields.io/crates/v/run_script.svg)](https://crates.io/crates/run_script) [![CI](https://github.com/sagiegurari/run_script/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/sagiegurari/run_script/actions/workflows/ci.yml) [![codecov](https://codecov.io/gh/sagiegurari/run_script/branch/master/graph/badge.svg)](https://codecov.io/gh/sagiegurari/run_script) [![license](https://img.shields.io/crates/l/run_script.svg)](https://github.com/sagiegurari/run_script/blob/master/LICENSE) [![Documentation](https://docs.rs/run_script/badge.svg)](https://docs.rs/run_script) [![downloads](https://img.shields.io/crates/d/run_script.svg)](https://crates.io/crates/run_script) [![Built with cargo-make](https://sagiegurari.github.io/cargo-make/assets/badges/cargo-make.svg)](https://sagiegurari.github.io/cargo-make)
 
 > Run shell scripts in [rust](https://www.rust-lang.org/).
 
